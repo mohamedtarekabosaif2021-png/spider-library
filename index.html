@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider Library</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-image: url('A_2D_digital_graphic_design_features_Arabic_text_a.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+}
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 10px 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid #ff0000;
+  gap: 15px;
+}
+.logo-img {
+  height: 45px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 5px;
+}
+#menu-toggle {
+  font-size: 28px;
+  cursor: pointer;
+  position: absolute;
+  left: 20px;
+  top: 15px;
+  color: #fff;
+}
+#nav-menu {
+  display: none;
+  position: fixed;
+  top: 65px;
+  left: 0;
+  background: rgba(20, 20, 20, 0.95);
+  padding: 15px;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 0 0 10px 0;
+  z-index: 100;
+  border-right: 1px solid #ff0000;
+}
+#nav-menu button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 15px;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+  text-align: right;
+  font-size: 16px;
+}
+#nav-menu button:hover { 
+  background: #ff0000; 
+  color: #fff;
+}
+header h1 {
+  color: #ff0000;
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+.page {
+  display: none;
+  padding: 100px 20px 20px 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.active { display: block; }
+
+/* تنسيق دقيق للصفحة الرئيسية عشان المحتوى يتوزع حسب الأسهم */
+#home {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100vh;
+  padding: 90px 20px 40px 20px;
+  box-sizing: border-box;
+}
+#home.active {
+  display: flex;
+}
+
+.main-title-top {
+  font-size: 48px;
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 2px 2px 10px #000000, -2px -2px 10px #000000;
+  margin-top: 10px;
+}
+
+.main-welcome-bottom {
+  font-size: 40px;
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 2px 2px 10px #000000, -2px -2px 10px #000000;
+  margin-bottom: 20px;
+}
+
+h2 { 
+  font-size: 42px; 
+  text-align: center; 
+  margin-top: 20px;
+  margin-bottom: 30px; 
+  color: #ffffff; 
+  text-shadow: 2px 2px 8px #000000, -2px -2px 8px #000000;
+}
+
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin-top: 20px; 
+  background: rgba(15, 15, 15, 0.85); 
+  backdrop-filter: blur(5px);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td { padding: 12px; border: 1px solid #444; text-align: center; color: #fff; }
+th { background: rgba(255, 0, 0, 0.4); color: #ffffff; font-weight: bold; }
+input { padding: 10px; margin: 5px 0; background: rgba(20, 20, 20, 0.9); border: 1px solid #666; color: #fff; border-radius: 4px; }
+input:focus { border-color: #ff0000; outline: none; }
+
+button.add-btn { background: #28a745; color: #fff; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+button.delete-btn { background: #dc3545; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+button.edit-btn { background: #fd7e14; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-left: 5px; }
+
+.search-input { margin-top: 10px; padding: 12px; width: 100%; max-width: 500px; font-size: 16px; background: rgba(20, 20, 20, 0.95); }
+.export-btn { background: #007bff; border: none; padding: 10px 15px; color: #fff; cursor: pointer; border-radius: 4px; margin-top:10px;}
+
+.inputs-container { 
+  margin-top: 10px; 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap:10px; 
+  background: rgba(15, 15, 15, 0.8); 
+  backdrop-filter: blur(5px);
+  padding: 15px; 
+  border-radius: 8px; 
+  border: 1px solid #444; 
+}
+
+#products-list div, #warehouse-list div, #scanner-result div {
+  background: rgba(25, 25, 25, 0.9);
+  backdrop-filter: blur(5px);
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #444;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+#scanner-result .product-info {
+  font-size: 22px;
+  color: #28a745;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div id="menu-toggle">☰</div>
+  <img src="A_2D_digital_graphic_design_features_Arabic_text_a.png" alt="Logo" class="logo-img">
+  <h1>Spider Library</h1>
+</header>
+
+<div id="nav-menu">
+  <button onclick="showPage('home')">الرئيسية</button>
+  <button onclick="showPage('outgoing')">البضاعة الخارجة</button>
+  <button onclick="showPage('distribution')">التوزيع الشهري</button>
+  <button onclick="showPage('products')">البضاعة</button>
+  <button onclick="showPage('add-barcode')">إضافة باركود</button>
+  <button onclick="showPage('warehouse')">المخزن</button>
+  <button onclick="showPage('barcode-reader')">قارئ الباركود</button>
+</div>
+
+<div id="home" class="page active">
+  <div class="main-title-top">الرئيسية</div>
+  <div class="main-welcome-bottom">اهلا بيكم في مكتبة سبيدر</div>
+</div>
+
+<div id="outgoing" class="page">
+<h2>البضاعة الخارجة</h2>
+<div class="inputs-container">
+  <input type="text" id="out-item-name" placeholder="اسم الصنف">
+  <input type="number" id="out-item-qty" placeholder="الكمية">
+  <input type="number" id="out-item-price" placeholder="السعر">
+  <input type="text" id="out-item-date" placeholder="التاريخ">
+  <button class="add-btn" onclick="addOutgoing()">إضافة</button>
+  <button class="export-btn" onclick="exportOutgoing()">تصدير Excel / PDF</button>
+</div>
+<table id="outgoing-table">
+<thead>
+<tr>
+<th>اسم الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th>التاريخ</th><th>حذف</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div id="distribution" class="page">
+<h2>التوزيع الشهري</h2>
+<div class="inputs-container">
+  <input type="text" id="dist-name" placeholder="اسم السلعة">
+  <input type="number" id="dist-count" placeholder="عدد القطع">
+  <input type="number" id="dist-total" placeholder="الإجمالي">
+  <input type="number" id="dist-paid" placeholder="المدفوع">
+  <input type="number" id="dist-remaining" placeholder="الباقي">
+  <button class="add-btn" onclick="addDistribution()">إضافة</button>
+  <button class="export-btn" onclick="exportDistribution()">تصدير Excel / PDF</button>
+</div>
+<table id="distribution-table">
+<thead>
+<tr><th>اسم السلعة</th><th>عدد القطع</th><th>الإجمالي</th><th>المدفوع</th><th>الباقي</th><th>حذف</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div id="products" class="page">
+<h2>البضاعة</h2>
+<div class="inputs-container">
+<input type="text" id="new-product-name" placeholder="اسم المنتج">
+<input type="number" id="new-product-price" placeholder="السعر">
+<button class="add-btn" onclick="addProduct()">إضافة منتج</button>
+</div>
+<div id="products-list"></div>
+</div>
+
+<div id="add-barcode" class="page">
+<h2>إضافة باركود</h2>
+<div class="inputs-container">
+<input type="text" id="barcode-text" placeholder="أدخل اسم المنتج أو الكود">
+<button class="add-btn" onclick="generateBarcode()">توليد باركود</button>
+</div>
+<div id="barcode-list"></div>
+</div>
+
+<div id="warehouse" class="page">
+<h2>المخزن</h2>
+<div id="warehouse-list"></div>
+</div>
+
+<div id="barcode-reader" class="page">
+<h2>قارئ الباركود</h2>
+<input type="text" id="scanner" class="search-input" placeholder="امسح الباركود هنا بجهاز القارئ..." oninput="scanBarcode()" autofocus>
+<div id="scanner-result"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+<script>
+// التنقل
+const menuToggle = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+menuToggle.addEventListener('click', ()=> {
+  navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+});
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  navMenu.style.display = 'none';
+  if(id === 'barcode-reader') {
+    setTimeout(() => {
+      const scannerInput = document.getElementById('scanner');
+      scannerInput.value = '';
+      scannerInput.focus();
+    }, 100);
+  }
+}
+
+// البضاعة الخارجة
+let outgoingItems = JSON.parse(localStorage.getItem('outgoingItems') || '[]');
+function saveOutgoing(){ localStorage.setItem('outgoingItems', JSON.stringify(outgoingItems)); }
+function addOutgoing(){
+  const name = document.getElementById('out-item-name').value;
+  const qty = parseFloat(document.getElementById('out-item-qty').value) || 0;
+  const price = parseFloat(document.getElementById('out-item-price').value) || 0;
+  const total = qty * price;
+  const date = document.getElementById('out-item-date').value;
+  
+  if(!name) return alert('برجاء إدخال اسم الصنف');
+  
+  outgoingItems.push({name, qty, price, total, date});
+  saveOutgoing(); updateOutgoingTable();
+  
+  document.getElementById('out-item-name').value = '';
+  document.getElementById('out-item-qty').value = '';
+  document.getElementById('out-item-price').value = '';
+  document.getElementById('out-item-date').value = '';
+}
+function updateOutgoingTable(){
+  const tbody = document.getElementById('outgoing-table').querySelector('tbody'); tbody.innerHTML = '';
+  outgoingItems.forEach((item, i) => {
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>${item.name}</td><td>${item.qty}</td><td>${item.price}</td><td>${item.total}</td><td>${item.date}</td><td><button class="delete-btn" onclick="deleteOutgoing(${i})">×</button></td>`;
+    tbody.appendChild(row);
+  });
+}
+function deleteOutgoing(i){ outgoingItems.splice(i, 1); saveOutgoing(); updateOutgoingTable(); }
+function exportOutgoing(){ alert('تصدير Excel / PDF سيضاف لاحقاً'); }
+
+// التوزيع الشهري
+let distributions=JSON.parse(localStorage.getItem('distributions')||'[]');
+function saveDistributions(){ localStorage.setItem('distributions',JSON.stringify(distributions)); }
+function addDistribution(){
+  const name=document.getElementById('dist-name').value;
+  const count=parseFloat(document.getElementById('dist-count').value)||0;
+  const total=parseFloat(document.getElementById('dist-total').value)||0;
+  const paid=parseFloat(document.getElementById('dist-paid').value)||0;
+  const remaining=parseFloat(document.getElementById('dist-remaining').value)||0;
+  distributions.push({name,count,total,paid,remaining});
+  saveDistributions(); updateDistributionTable();
+  document.getElementById('dist-name').value=''; document.getElementById('dist-count').value=''; document.getElementById('dist-total').value=''; document.getElementById('dist-paid').value=''; document.getElementById('dist-remaining').value='';
+}
+function updateDistributionTable(){
+  const tbody=document.getElementById('distribution-table').querySelector('tbody'); tbody.innerHTML='';
+  distributions.forEach((d,i)=>{
+    const row=document.createElement('tr');
+    row.innerHTML=`<td>${d.name}</td><td>${d.count}</td><td>${d.total}</td><td>${d.paid}</td><td>${d.remaining}</td><td><button class="delete-btn" onclick="deleteDistribution(${i})">×</button></td>`;
+    tbody.appendChild(row);
+  });
+}
+function deleteDistribution(i){ distributions.splice(i,1); saveDistributions(); updateDistributionTable(); }
+function exportDistribution(){ alert('تصدير Excel / PDF سيضاف لاحقاً'); }
+
+// البضاعة
+let products=JSON.parse(localStorage.getItem('products')||'[]');
+function saveProducts(){ localStorage.setItem('products',JSON.stringify(products)); }
+function addProduct(){
+  const name=document.getElementById('new-product-name').value;
+  const price=parseFloat(document.getElementById('new-product-price').value)||0;
+  const code=Math.floor(100000000 + Math.random()*900000000).toString();
+  products.push({name,price,code});
+  saveProducts(); updateProductsList(); filterWarehouse();
+  document.getElementById('new-product-name').value='';
+  document.getElementById('new-product-price').value='';
+}
+function updateProductsList(){
+  const list=document.getElementById('products-list'); list.innerHTML='';
+  products.forEach((p,i)=>{
+    const div=document.createElement('div');
+    div.innerHTML=`<span><strong>${p.name}</strong> - السعر: ${p.price} - الكود: ${p.code}</span> <div><button class="edit-btn" onclick="editProduct(${i})">تعديل</button> <button class="delete-btn" onclick="deleteProduct(${i})">حذف</button></div>`;
+    list.appendChild(div);
+  });
+}
+function editProduct(i){
+  const newName=prompt("اسم المنتج:", products[i].name);
+  const newPrice=prompt("السعر:", products[i].price);
+  if(newName!==null) products[i].name=newName;
+  if(newPrice!==null) products[i].price=parseFloat(newPrice);
+  saveProducts(); updateProductsList(); filterWarehouse();
+}
+function deleteProduct(i){ products.splice(i,1); saveProducts(); updateProductsList(); filterWarehouse(); }
+
+// إضافة باركود
+function generateBarcode(){
+  const text=document.getElementById('barcode-text').value;
+  if(!text) return alert('أدخل اسم المنتج أو الكود');
+  const div=document.createElement('div');
+  div.style.background = "#fff"; div.style.padding = "10px"; div.style.margin = "10px 0"; div.style.borderRadius = "5px"; div.style.display="inline-block";
+  const svg=document.createElement('svg');
+  JsBarcode(svg, text, {format:"CODE128", displayValue:true, width:2,height:40, lineColor: "#000"});
+  div.appendChild(svg);
+  const br = document.createElement('br'); div.appendChild(br);
+  const printBtn=document.createElement('button');
+  printBtn.textContent="طباعة";
+  printBtn.className="add-btn";
+  printBtn.onclick=()=>{ const w=window.open(''); w.document.write('<html><body>'+svg.outerHTML+'</body></html>'); w.print(); };
+  div.appendChild(printBtn);
+  document.getElementById('barcode-list').appendChild(div);
+  document.getElementById('barcode-text').value='';
+}
+
+// المخزن (تم تعديله ليعرض البيانات نظيفة فقط بدون أي خيارات حذف أو تعديل)
+function filterWarehouse(){
+  const container=document.getElementById('warehouse-list'); container.innerHTML='';
+  products.forEach((p)=>{
+    const div=document.createElement('div');
+    div.innerHTML=`<span><strong>${p.name}</strong> - السعر: ${p.price} ج.م - رقم المنتج (الباركود): ${p.code}</span>`;
+    container.appendChild(div);
+  });
+}
+
+// قارئ الباركود (يحتوي على أزرار التحكم السريع عند جلب المنتج)
+function scanBarcode(){
+  const val=document.getElementById('scanner').value.trim();
+  if(!val) return;
+  
+  const product=products.find(p=>p.code.toString()===val);
+  const res=document.getElementById('scanner-result'); res.innerHTML='';
+  
+  if(product){
+    const origIndex = products.indexOf(product);
+    const div=document.createElement('div');
+    div.innerHTML=`<span class="product-info">🎯 تم العثور: ${product.name} | السعر: ${product.price} ج.م | كود: ${product.code}</span> <div><button class="edit-btn" onclick="editProduct(${origIndex})">تعديل</button> <button class="delete-btn" onclick="deleteProduct(${origIndex})">حذف</button></div>`;
+    res.appendChild(div);
+    
+    const audio=new Audio('https://www.soundjay.com/button/sounds/button-16.mp3');
+    audio.play().catch(e => console.log("Audio play blocked"));
+    
+    document.getElementById('scanner').value = '';
+  }
+}
+
+updateOutgoingTable();
+updateDistributionTable();
+updateProductsList();
+filterWarehouse();
+</script>
+</body>
+</html>
